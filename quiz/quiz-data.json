@@ -1,0 +1,38 @@
+[
+  {
+    "id": "5.B",
+    "answer": "d. Fail - Insufficient description of purpose or format"
+  },
+  {
+    "id": "10.A",
+    "answer": "a. Fail - Visual heading does not describe topic/purpose"
+  },
+  {
+    "id": "20.A",
+    "answer": "a. There is no tool for testing this"
+  },
+  {
+    "id": "7.C",
+    "answer": "d. Pass - Background image is not the only means"
+  },
+  {
+    "id": "1.C",
+    "answer": "b. Mechanism passes all applicable test conditions"
+  },
+  {
+    "id": "7.E",
+    "answer": "d. Pass - Cannot be replaced by text or customizable"
+  },
+  {
+    "id": "1.A",
+    "answer": "a. There is only one version of the content"
+  },
+  {
+    "id": "19.A",
+    "answer": "b. Does Not Apply - Single page or step in process"
+  },
+  {
+    "id": "17.C",
+    "answer": "d. There is no live synchronized media on the page"
+  }
+]
