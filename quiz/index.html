@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHS Trusted Tester v5.1.3 Exam Practice Quiz</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #222; background: #f8f9fa; }
+        .card { background: #fff; border-radius: 8px; padding: 25px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        h1 { color: #003366; border-bottom: 3px solid #003366; padding-bottom: 10px; }
+        .badge { background: #003366; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.85em; font-weight: bold; }
+        .option-btn { display: block; width: 100%; text-align: left; padding: 12px 15px; margin: 8px 0; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 6px; cursor: pointer; font-size: 0.95em; transition: background 0.2s; }
+        .option-btn:hover { background: #e2e8f0; }
+        .explanation { background: #e6fffa; border-left: 4px solid #319795; padding: 15px; margin-top: 15px; border-radius: 4px; display: none; }
+        .correct { background: #c6f6d5 !important; border-color: #38a169 !important; }
+        .incorrect { background: #fed7d7 !important; border-color: #e53e3e !important; }
+        .score-box { text-align: center; font-size: 1.4em; font-weight: bold; padding: 20px; }
+    </style>
+</head>
+<body>
+    <h1>DHS Trusted Tester v5.1.3 Quiz Simulator</h1>
+    <p>Target Score: <strong>85% or higher</strong> to pass.</p>
+
+    <div id="quiz-container"></div>
+    <div id="result-container" class="card" style="display:none;"></div>
+
+    <script>
+        const quizData = [{"id": "5.B", "question": "For the Exam Web Page, please choose the best answer for Test ID: 5.B (2.4.6-label-descriptive). Test Condition: Each visual form label is sufficiently descriptive.", "options": ["a. Not Tested - Some form elements have visual labels with insufficient description but with clear visual focus.", "b. Does Not Apply - There are no enabled form elements on the page.", "c. Pass - Each visual form label is sufficiently descriptive.", "d. Fail - Some form elements have visual labels with insufficient description of purpose or format.", "e. Fail - Some form elements have visual labels with insufficient description but with sufficient programmatic description."], "answer": 3, "explanation": "In the practice exam record, selecting 'Pass' was marked incorrect. Under TT v5.1.3, form elements with labels that lack clear description of purpose or format must be evaluated as Fail."}, {"id": "10.A", "question": "For the Exam Web Page, please choose the best answer for Test ID: 10.A (2.4.6-heading-purpose). Test Condition: Each heading describes the topic or purpose of its content.", "options": ["a. Fail - One or more visual headings does not describe the topic or purpose of its content.", "b. Fail - There is a programmatically determinable heading NOT serving as a visual heading.", "c. Not Tested - Some visual headings are the wrong size.", "d. Pass - Each visual heading describes the topic or purpose of its content.", "e. Does Not Apply - There are no visual headings on the page."], "answer": 0, "explanation": "Verified against practice exam records: selecting 'Pass' yielded 0.00/1.00 points because one or more visual headings on the Exam Web Page failed to describe the topic or purpose."}, {"id": "20.A", "question": "Please choose the best answer for Test ID: 20.A (Parsing). Test Condition: This test should be recorded as NOT TESTED because:", "options": ["a. There is no tool for testing this.", "b. There are too many elements on the page.", "c. There are too many different types of elements on the page.", "d. It would take too long to apply this test.", "e. There are no elements on the page."], "answer": 0, "explanation": "Test 20.A (Parsing) is explicitly recorded as NOT TESTED because an automated tool for checking markup parsing is not provided in TT v5.1.3."}, {"id": "7.C", "question": "For the Exam Web Page, please choose the best answer for Test ID: 7.C (1.1.1-decorative-background-image). Test Condition: The background image is not the only means used to convey important information.", "options": ["a. Does Not Apply - There are no background images on the page.", "b. Fail - The background image provides important information that would not be available otherwise.", "c. Fail - Important information provided by the background image is available without the background image.", "d. Pass - The background image is not the only means used to convey important information.", "e. Not Tested - Important information provided by the background image is available in the user guide PDF file."], "answer": 3, "explanation": "Pass is the verified correct answer in official practice logs because important visual content is made available via accessible text."}, {"id": "1.C", "question": "Please choose the best answer for Test ID: 1.C (alt-version-access). Test Condition: The mechanism to reach the identified version is accessible. This test passes if:", "options": ["a. There is no version identified as the conforming alternate version.", "b. The mechanism to reach the identified version passes all applicable test conditions.", "c. The mechanism to access the identified version is the first element on the page.", "d. The mechanism to reach the identified version is not accessible.", "e. The mechanism to access the identified version uses more than one language."], "answer": 1, "explanation": "Test 1.C passes when the link or control leading to the conforming alternate version satisfies all standard Section 508 accessibility criteria."}, {"id": "7.E", "question": "For the Exam Web Page, please choose the best answer for Test ID: 7.E (1.4.5-image-of-text). Test Condition: The image of text cannot be replaced by text or is customizable.", "options": ["a. Fail - The image of text can be replaced by text but would require use of CSS.", "b. Not Tested - The image of text is too large to be replaced by text.", "c. Fail - The image of text can be replaced by text but is not visually customizable by web page controls.", "d. Pass - The image of text cannot be replaced by text or is customizable.", "e. Does Not Apply - There are no images of text on the page"], "answer": 3, "explanation": "Logos and logotypes are recognized as images of text that cannot be replaced by text without losing essential visual branding, thus evaluating to Pass."}, {"id": "1.A", "question": "Please choose the best answer for Test ID: 1.A (alt-version-conformant). Test Condition: The identified version passes all applicable Test Conditions. This test does not apply if:", "options": ["a. There is only one version of the content.", "b. The identified version passes all applicable Test Conditions.", "c. The identified version fails applicable Test Conditions.", "d. There are more than three versions of the content.", "e. No versions of the content are keyboard accessible."], "answer": 0, "explanation": "Test 1.A DOES NOT APPLY (DNA) if there is only one version of content or if no alternate version is identified."}, {"id": "19.A", "question": "For the Exam Web Page, please choose the best answer for Test ID: 19.A (2.4.5-multiple-ways). Test Condition: There are two or more ways to locate a web page within a set of web pages.", "options": ["a. Fail - There only two ways to locate a web page within a set of web pages.", "b. Does Not Apply - There is only one web page with no related pages, or the page is a step in a process.", "c. Fail - The other pages are easy to find, so no additional methods are needed.", "d. Pass - There are two or more ways to locate a web page within a set of web pages.", "e. Fail - There is only one way to locate a webpage within a set of webpages."], "answer": 1, "explanation": "Test 19.A does not apply (DNA) for isolated single web pages or pages that represent steps within a multi-step process."}, {"id": "17.C", "question": "Please choose the best answer for Test ID: 17.C (1.2.4-captions-live-equivalent). Test Condition: The live synchronized media provides accurate captions. This test does not apply if:", "options": ["a. Captions are not provided for all live synchronized media.", "b. Captions are provided for all live synchronized media, with minor discrepancies.", "c. Captions are provided for all live synchronized media, but with minor spelling errors.", "d. There is no live synchronized media on the page.", "e. There is flashing content on the page but it is near the bottom of the page."], "answer": 3, "explanation": "Test 17.C DOES NOT APPLY (DNA) if there is no live synchronized media broadcast present on the page."}];
+        let score = 0;
+        let answered = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            quizData.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div><span class="badge">Test ID: ${q.id}</span> <strong>Question ${idx + 1} of ${quizData.length}</strong></div>
+                    <p style="font-weight:600; margin-top:15px;">${q.question}</p>
+                    <div id="opts-${idx}">
+                        ${q.options.map((opt, oIdx) => `
+                            <button class="option-btn" onclick="checkAnswer(${idx}, ${oIdx})">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <div id="exp-${idx}" class="explanation">
+                        <strong>Rationale:</strong> ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkAnswer(qIdx, selectedOpt) {
+            const q = quizData[qIdx];
+            const optsContainer = document.getElementById(`opts-${qIdx}`);
+            const expContainer = document.getElementById(`exp-${qIdx}`);
+            const buttons = optsContainer.getElementsByTagName('button');
+
+            for (let btn of buttons) { btn.disabled = true; }
+
+            if (selectedOpt === q.answer) {
+                buttons[selectedOpt].classList.add('correct');
+                score++;
+            } else {
+                buttons[selectedOpt].classList.add('incorrect');
+                buttons[q.answer].classList.add('correct');
+            }
+
+            expContainer.style.display = 'block';
+            answered++;
+
+            if (answered === quizData.length) {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            const res = document.getElementById('result-container');
+            const pct = ((score / quizData.length) * 100).toFixed(1);
+            const passed = pct >= 85.0;
+            res.style.display = 'block';
+            res.innerHTML = `
+                <div class="score-box">
+                    Final Score: ${score} / ${quizData.length} (${pct}%)<br>
+                    <span style="color:${passed ? '#2f855a' : '#c53030'}">${passed ? '🎉 PASSED (>= 85%)' : '⚠️ DID NOT PASS (< 85%)'}</span>
+                </div>
+            `;
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>

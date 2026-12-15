@@ -1,7 +1,15 @@
-# ANDI Quick Reference Sheet (TT v5.1.3)
+# ANDI Quick Reference Cheatsheet
 
-- **fORMS**: Inspect `<label>`, `aria-label`, `aria-labelledby`, `title`, and fieldsets.
-- **gRAPHICS**: Inspect `alt` text, `aria-label`, `role="img"`, background CSS images.
-- **structures**: Inspect `<h1>`-`<h6>` tags, landmarks, lists, tables.
-- **links / buttons**: Inspect link inner text, accessible names, duplicate links, focus indicator.
-- **color contrast**: Inspect foreground/background text contrast ratios.
+### 1. ANDI: fORMS (Topic 5)
+* Inspects `<input>`, `<select>`, `<textarea>`, `<button>`.
+* Verifies `ANDI Output` against visual label text.
+* Check Test 5.B for descriptive purpose & required data format.
+
+### 2. ANDI: gRAPHICS (Topic 7)
+* Inspects `<img>`, `<svg>`, `[role="img"]`, CSS background images.
+* Check Test 7.C: Verify if background image contains non-decorative content.
+* Check Test 7.E: Logotypes are exempt from text replacement.
+
+### 3. ANDI: structures (Topic 10 & Topic 8)
+* Checks Headings (`<h1>`-`<h6>`) and Data Tables.
+* Verify Test 10.A: Heading text must describe section topic/purpose.
